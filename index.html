@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stacks — Your PDF Library</title>
+  <meta name="description" content="A personal, Netflix-style library for your PDF books." />
+
+  <!-- Google Fonts: a characterful serif for display text (book-spine feel)
+       paired with a clean grotesque for body/UI text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== HEADER / NAV ===================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <span class="logo-mark">▤</span>
+        <span class="logo-text">Stacks</span>
+      </a>
+
+      <nav class="category-nav" id="categoryNav" aria-label="Categories">
+        <!-- filled by JS from CATEGORIES -->
+      </nav>
+
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search titles or authors…"
+          autocomplete="off"
+        />
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== SEARCH RESULTS OVERLAY ===================== -->
+  <section id="searchResults" class="search-results" hidden>
+    <div class="search-results-inner">
+      <p class="search-results-label" id="searchResultsLabel"></p>
+      <div class="card-grid" id="searchResultsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main id="mainContent">
+
+    <!-- ---------- HERO BANNER ---------- -->
+    <section class="hero" id="hero">
+      <div class="hero-backdrop" id="heroBackdrop"></div>
+      <div class="hero-scrim"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow" id="heroCategory">Featured</p>
+        <h1 class="hero-title" id="heroTitle">Loading your library…</h1>
+        <p class="hero-desc" id="heroDesc"></p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="heroReadBtn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            Read now
+          </button>
+          <button class="btn btn-ghost" id="heroInfoBtn">More info</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- SHELVES (rows of book cards, filled by JS) ---------- -->
+    <div class="shelves" id="shelves">
+      <!-- one .shelf per category, generated in js/script.js -->
+    </div>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <p>Built with plain HTML, CSS &amp; JavaScript — add PDFs in <code>library/pdfs</code> and edit <code>js/books-data.js</code> to grow your shelf.</p>
+  </footer>
+
+  <!-- ===================== BOOK DETAIL MODAL ===================== -->
+  <div class="modal-overlay" id="detailOverlay" hidden>
+    <div class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <button class="modal-close" id="detailClose" aria-label="Close">✕</button>
+      <div class="detail-cover">
+        <img id="detailCoverImg" alt="" />
+      </div>
+      <div class="detail-info">
+        <p class="detail-category" id="detailCategory"></p>
+        <h2 id="detailTitle"></h2>
+        <p class="detail-meta" id="detailMeta"></p>
+        <p class="detail-desc" id="detailDesc"></p>
+        <div class="detail-actions">
+          <button class="btn btn-primary" id="detailReadBtn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            Read now
+          </button>
+          <a class="btn btn-ghost" id="detailNewTabBtn" target="_blank" rel="noopener">
+            Open in new tab
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== PDF READER MODAL ===================== -->
+  <div class="modal-overlay reader-overlay" id="readerOverlay" hidden>
+    <div class="reader-modal">
+      <div class="reader-topbar">
+        <span id="readerTitle" class="reader-title"></span>
+        <div class="reader-topbar-actions">
+          <a id="readerNewTabBtn" class="btn btn-ghost btn-small" target="_blank" rel="noopener">Open in new tab</a>
+          <button class="modal-close" id="readerClose" aria-label="Close reader">✕</button>
+        </div>
+      </div>
+      <iframe id="readerFrame" class="reader-frame" title="PDF reader" src=""></iframe>
+    </div>
+  </div>
+
+  <script src="books-data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
