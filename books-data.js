@@ -70,4 +70,4 @@ const BOOKS = [
   { id: "vagabond-v35", title: "Vagabond Vol. 35", author: "Takehiko Inoue", category: "Manga", description: "Vagabond manga volume", year: 1998, featured: false, cover: "library/covers/Vagabond v35.webp", pdf: "library/pdfs/Vagabond v35.pdf" },
   { id: "vagabond-v36", title: "Vagabond Vol. 36", author: "Takehiko Inoue", category: "Manga", description: "Vagabond manga volume", year: 1998, featured: false, cover: "library/covers/Vagabond v36.webp", pdf: "library/pdfs/Vagabond v36.pdf" },
   { id: "vagabond-v37", title: "Vagabond Vol. 37", author: "Takehiko Inoue", category: "Manga", description: "Vagabond manga volume", year: 1998, featured: false, cover: "library/covers/Vagabond v37.webp", pdf: "library/pdfs/Vagabond v37.pdf" },
-];
+];``
